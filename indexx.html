@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Rafiya 💖</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:Segoe UI, sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    color:white;
+    font-size:clamp(26px,6vw,48px);
+    margin-bottom:40px;
+}
+
+.btn{
+    padding:14px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    position:fixed;
+    transition:.2s;
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+#yesBtn{
+    background:#28a745;
+    color:#fff;
+    left:25%;
+    top:60%;
+}
+
+#noBtn{
+    background:#dc3545;
+    color:#fff;
+    left:55%;
+    top:60%;
+}
+
+#message{
+    display:none;
+    color:white;
+    font-size:clamp(20px,5vw,32px);
+    margin-top:20px;
+    padding:0 10px;
+}
+
+/* Mobile adjustment */
+@media(max-width:600px){
+    #yesBtn{left:15%; top:65%;}
+    #noBtn{left:55%; top:65%;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Rafiya, Will You Be Mine? 💖</h1>
+
+<button id="yesBtn" class="btn">YES 💘</button>
+<button id="noBtn" class="btn">NO 💔</button>
+
+<div id="message"></div>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const message=document.getElementById("message");
+
+let noTries=0;
+
+function moveNo(){
+    noTries++;
+
+    const x=Math.random()*(window.innerWidth-100);
+    const y=Math.random()*(window.innerHeight-80);
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+
+    if(noTries>=10){
+        message.style.display="block";
+        message.innerHTML="Rafiya, you are annoying me!";
+    }
+}
+
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+yesBtn.addEventListener("click",()=>{
+    message.style.display="block";
+    message.innerHTML="You just made my day . We are meant to be together forever!";
+    
+    yesBtn.style.display="none";
+    noBtn.style.display="none";
+});
+</script>
+
+</body>
+</html>
